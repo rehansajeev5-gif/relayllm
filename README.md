@@ -30,8 +30,8 @@ python -m uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 
 - Dashboard: https://vercel-relayllm.vercel.app/
-- Interactive API documentation: http://127.0.0.1:8000/docs
-- Prometheus exposition: http://127.0.0.1:8000/metrics
+- Interactive API documentation: https://vercel-relayllm.vercel.app/docs
+- Prometheus exposition: https://vercel-relayllm.vercel.app/metrics
 
 ### Try the failure demo
 
