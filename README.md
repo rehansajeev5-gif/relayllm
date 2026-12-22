@@ -162,6 +162,8 @@ The Docker image runs as an unprivileged user and includes a health check. Use a
 
 For a public portfolio preview, the included `render.yaml` configures a free web service running the actual FastAPI gateway in simulation mode. The demo has no paid provider keys and lets visitors try routing and failure scenarios. Free hosting can cold-start and loses the demo database on restart.
 
+The `vercel.json` configuration deploys the same FastAPI application as a Vercel Function. The public demo uses instance-local scratch storage on Vercel; data can reset between instances and after cold starts.
+
 ## GitHub
 
 Create an empty GitHub repository named `relayllm`, then initialize Git if starting from the ZIP and push the project.
@@ -182,9 +184,9 @@ If using the working folder with an initialized Git repository and commit, start
 python -m unittest discover -s tests -v
 ```
 
-The 12-test suite validates successful routing, authentication, cloud failure, fallback, circuit opening and single-probe recovery, budget/rate admission, failed-request settlement, concurrent reservations, and real adapter request/response contracts through mocked upstream HTTP responses. The GitHub Actions workflow executes this suite on pushes and pull requests.
+The 13-test suite validates successful routing, authentication, cloud failure, fallback, circuit opening and single-probe recovery, budget/rate admission, failed-request settlement, concurrent reservations, real adapter request/response contracts through mocked upstream HTTP responses, and serverless demo compatibility. The GitHub Actions workflow executes this suite on pushes and pull requests.
 
-Local development verification: all 12 automated tests passed. A real Ollama `qwen3:1.7b` request returned HTTP 200 with 31 input and 53 output tokens (84 total) and 4,132 ms recorded gateway latency. The authenticated browser console also completed a real request. Cloud contracts were tested with mocked HTTP responses; paid API credentials and Docker were unavailable on the local machine.
+Local inference verification: a real Ollama `qwen3:1.7b` request returned HTTP 200 with 31 input and 53 output tokens (84 total) and 4,132 ms recorded gateway latency. The authenticated browser console also completed a real request. Cloud contracts were tested with mocked HTTP responses; paid API credentials and Docker were unavailable on the local machine.
 
 ## Scope and limitations
 

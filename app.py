@@ -50,7 +50,11 @@ def create_app(database=None, demo=None, teams=None):
     providers = configured_providers(demo)
     if not providers:
         raise RuntimeError("Enable at least one live provider before starting Relay.")
-    db_path = database or os.getenv("RELAY_DB", str(ROOT / "data" / ("relay-demo.db" if demo else "relay-live.db")))
+    # Vercel functions have a read-only application bundle. Their /tmp storage is
+    # local to a function instance and may be discarded at any time.
+    serverless = os.getenv("VERCEL") == "1"
+    default_db = (Path("/tmp") if serverless else ROOT / "data") / ("relay-demo.db" if demo else "relay-live.db")
+    db_path = database or os.getenv("RELAY_DB", str(default_db))
     Path(db_path).parent.mkdir(parents=True, exist_ok=True)
     gateway = Gateway(db_path, providers, teams, demo)
     app = FastAPI(title="RelayLLM", version="1.1.0", description="Resilient multi-provider LLM gateway")
@@ -101,7 +105,9 @@ def create_app(database=None, demo=None, teams=None):
     @app.get("/api/status")
     def status(authorization: str | None = Header(default=None)):
         authorize_admin(authorization)
-        return gateway.snapshot()
+        result = gateway.snapshot()
+        result["storage"] = "instance-local" if serverless else "local-sqlite"
+        return result
 
     @app.get("/v1/models")
     def models(authorization: str | None = Header(default=None)):

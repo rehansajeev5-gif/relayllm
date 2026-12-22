@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+.git
+.venv
+.vercel
+__pycache__
+**/__pycache__
+data
+*.db
+*.db-wal
+*.db-shm

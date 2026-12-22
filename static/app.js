@@ -277,6 +277,8 @@ async function refresh() {
     $('lastUpdated').textContent = new Date().toLocaleTimeString([], {hour: '2-digit', minute: '2-digit', second: '2-digit'});
     $('modeLabel').textContent = demo ? 'Demo environment' : 'Live environment';
     $('modeSub').textContent = demo ? 'Local simulation' : 'Configured providers';
+    if (data.storage === 'instance-local') $('modeSub').textContent = demo ? 'Hosted simulation' : 'Instance-local state';
+    $('storageLabel').textContent = data.storage === 'instance-local' ? 'Instance-local demo state · Refreshes every 5s' : 'SQLite persistent state · Refreshes every 5s';
     $('playMode').textContent = demo ? 'SIMULATION' : 'LIVE';
     $('teamKeyWrap').hidden = demo;
     $('teamSelectWrap').hidden = !demo;

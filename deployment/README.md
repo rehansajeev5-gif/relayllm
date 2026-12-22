@@ -32,6 +32,10 @@ To inspect deployment logs, use `docker compose -f compose.production.yaml logs 
 
 The included `render.yaml` deploys a free public portfolio demo with no paid provider credentials. The dashboard and FastAPI gateway run on the hosted service, and the simulation providers exercise real routing, budgets, circuit breakers and telemetry. SQLite demo state is ephemeral on the free plan and the service may cold-start after inactivity. This profile limits concurrent HTTP connections and uses shared demo team budgets. Real cloud keys should never be embedded in a public browser client or repository. See [Render's FastAPI deployment guide](https://render.com/docs/deploy-fastapi) and [free plan limitations](https://render.com/docs/free).
 
+### Vercel
+
+Import the GitHub repository into Vercel using its FastAPI framework preset. The root `app.py` exports the ASGI application and `vercel.json` packages the dashboard assets. Keep `RELAY_DEMO=1` for the public portfolio deployment. The demo automatically writes SQLite to `/tmp` because the function bundle is read-only. Database state is local to a function instance, and it can reset during scaling or cold starts. Shared durable quotas, spend accounting and circuit state would require an external transactional datastore before enabling real paid providers on a multi-instance deployment. See [Vercel's FastAPI guide](https://vercel.com/docs/frameworks/backend/fastapi).
+
 ## GitHub Container Registry
 
 The publish workflow builds a container and pushes it to `ghcr.io/<owner>/<repository>:<tag>` when a version tag is pushed or the workflow is manually dispatched. GitHub controls the package visibility and permissions. To publish a release after the main branch is pushed:

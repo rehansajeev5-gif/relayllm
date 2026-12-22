@@ -1,7 +1,9 @@
 import tempfile
 import unittest
+import os
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
@@ -96,6 +98,14 @@ class GatewayTests(unittest.TestCase):
             outcomes = list(pool.map(reserve, range(8)))
         self.assertEqual(sum(outcomes), 2)
         self.assertEqual(gateway.snapshot()["teams"][0]["reserved"], 800)
+
+    def test_serverless_demo_reports_instance_local_storage_and_serves_ui(self):
+        with patch.dict(os.environ, {"VERCEL": "1"}):
+            app = create_app(str(Path(self.temp.name) / "serverless.db"), demo=True)
+            with TestClient(app) as client:
+                self.assertEqual(client.get("/api/status").json()["storage"], "instance-local")
+                self.assertIn("Gateway control room", client.get("/").text)
+                self.assertEqual(client.get("/static/style.css").status_code, 200)
 
 
 if __name__ == "__main__":
