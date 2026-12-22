@@ -108,6 +108,14 @@ The setup script generates a private `.env` containing unique administrator and 
 
 Open the dashboard and enter `RELAY_ADMIN_KEY` from `.env`. Use the `key` inside `RELAY_TEAMS_JSON` in the request console. Ollama returns real model-generated text, actual token usage and measured latency. No cloud API key is required for a local Ollama server.
 
+Run a reproducible live smoke test (change the URL if running on a different port):
+
+```bash
+python scripts/smoke_live.py --base-url http://127.0.0.1:8000 --provider ollama
+```
+
+This issues one real completion. Choosing a paid cloud provider may incur its configured API costs.
+
 ![Live RelayLLM dashboard displaying an actual response from Qwen via Ollama](assets/live-ollama.png)
 
 ### Cloud API configuration
