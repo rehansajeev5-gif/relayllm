@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: relayllm
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT --limit-concurrency 40
+    healthCheckPath: /health
+    envVars:
+      - key: RELAY_DEMO
+        value: '1'
+      - key: RELAY_DB
+        value: /tmp/relay-demo.db

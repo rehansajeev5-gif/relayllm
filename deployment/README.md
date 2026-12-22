@@ -30,7 +30,7 @@ To inspect deployment logs, use `docker compose -f compose.production.yaml logs 
 
 ## Public portfolio preview
 
-Use the live dashboard screenshot and simulation screenshot in the GitHub README. Demo mode can run locally with the documented public demo keys. Avoid exposing the demo container directly to the internet without an external access control and traffic limit. Real cloud keys should never be embedded in a public browser client or repository.
+The included `render.yaml` deploys a free public portfolio demo with no paid provider credentials. The dashboard and FastAPI gateway run on the hosted service, and the simulation providers exercise real routing, budgets, circuit breakers and telemetry. SQLite demo state is ephemeral on the free plan and the service may cold-start after inactivity. This profile limits concurrent HTTP connections and uses shared demo team budgets. Real cloud keys should never be embedded in a public browser client or repository. See [Render's FastAPI deployment guide](https://render.com/docs/deploy-fastapi) and [free plan limitations](https://render.com/docs/free).
 
 ## GitHub Container Registry
 

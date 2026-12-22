@@ -160,6 +160,8 @@ The local development stack includes the gateway (8000), Prometheus (9090), and 
 
 The Docker image runs as an unprivileged user and includes a health check. Use a separate persistent data volume for each environment. The included [deployment guide](deployment/README.md) covers local live Docker, a public HTTPS deployment, environment secrets, monitoring and GitHub Container Registry releases.
 
+For a public portfolio preview, the included `render.yaml` configures a free web service running the actual FastAPI gateway in simulation mode. The demo has no paid provider keys and lets visitors try routing and failure scenarios. Free hosting can cold-start and loses the demo database on restart.
+
 ## GitHub
 
 Create an empty GitHub repository named `relayllm`, then initialize Git if starting from the ZIP and push the project.
