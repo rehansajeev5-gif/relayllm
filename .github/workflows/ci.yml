@@ -1,0 +1,28 @@
+name: Gateway checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      RELAY_DEMO: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pip check
+      - run: python -m unittest discover -s tests -v
+      - run: node --check static/app.js
+      - run: docker build -t relayllm:ci .
+      - name: Container health smoke test
+        run: |
+          docker run -d --name relay-ci -p 8000:8000 -e RELAY_DEMO=1 relayllm:ci
+          for i in $(seq 1 20); do curl -fsS http://localhost:8000/health && exit 0; sleep 1; done
+          docker logs relay-ci
+          exit 1
+      - if: always()
+        run: docker rm -f relay-ci || true

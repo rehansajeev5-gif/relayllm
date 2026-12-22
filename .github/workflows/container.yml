@@ -1,0 +1,29 @@
+name: Publish container
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test application
+        run: |
+          python -m pip install -r requirements.txt
+          RELAY_DEMO=1 python -m unittest discover -s tests -v
+      - name: Publish image to GitHub Container Registry
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GHCR_USER: ${{ github.actor }}
+          GHCR_REPO: ${{ github.repository }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          image="ghcr.io/${GHCR_REPO,,}"
+          tag="${REF_NAME//\//-}"
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
+          docker build --label "org.opencontainers.image.source=https://github.com/$GHCR_REPO" -t "$image:$tag" .
+          docker push "$image:$tag"

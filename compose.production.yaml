@@ -1,0 +1,36 @@
+services:
+  gateway:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      RELAY_DEMO: '0'
+      RELAY_DB: /app/data/relay.db
+    expose:
+      - '8000'
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    volumes:
+      - relay-production-data:/app/data
+    security_opt:
+      - no-new-privileges:true
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      RELAY_DOMAIN: ${RELAY_DOMAIN:?Set RELAY_DOMAIN to your public hostname}
+    ports:
+      - '80:80'
+      - '443:443'
+      - '443:443/udp'
+    volumes:
+      - ./deployment/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      gateway:
+        condition: service_healthy
+volumes:
+  relay-production-data:
+  caddy-data:
+  caddy-config:

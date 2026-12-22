@@ -1,0 +1,15 @@
+{
+  "title": "RelayLLM Gateway",
+  "uid": "relay-gateway",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "time": {"from": "now-30m", "to": "now"},
+  "panels": [
+    {"id": 1, "title": "Request outcomes", "type": "timeseries", "gridPos": {"h": 9, "w": 12, "x": 0, "y": 0}, "datasource": {"type": "prometheus", "uid": "relay-prometheus"}, "targets": [{"refId": "A", "expr": "relay_requests_total", "legendFormat": "{{status}}"}]},
+    {"id": 2, "title": "P95 successful latency (ms)", "type": "timeseries", "gridPos": {"h": 9, "w": 12, "x": 12, "y": 0}, "datasource": {"type": "prometheus", "uid": "relay-prometheus"}, "targets": [{"refId": "A", "expr": "relay_latency_p95_milliseconds"}]},
+    {"id": 3, "title": "Provider completions", "type": "timeseries", "gridPos": {"h": 9, "w": 12, "x": 0, "y": 9}, "datasource": {"type": "prometheus", "uid": "relay-prometheus"}, "targets": [{"refId": "A", "expr": "relay_provider_completions_total", "legendFormat": "{{provider}}"}]},
+    {"id": 4, "title": "Open circuits", "type": "timeseries", "gridPos": {"h": 9, "w": 12, "x": 12, "y": 9}, "datasource": {"type": "prometheus", "uid": "relay-prometheus"}, "targets": [{"refId": "A", "expr": "relay_circuit_open", "legendFormat": "{{provider}}"}]},
+    {"id": 5, "title": "Recorded estimated cost (USD)", "type": "timeseries", "gridPos": {"h": 8, "w": 24, "x": 0, "y": 18}, "datasource": {"type": "prometheus", "uid": "relay-prometheus"}, "targets": [{"refId": "A", "expr": "relay_cost_usd_total"}]}
+  ]
+}

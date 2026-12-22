@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111619">
+  <title>Relay · Gateway control plane</title>
+  <link rel="stylesheet" href="/static/style.css?v=2">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview" aria-label="Relay home">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>relay<span class="brand-period">.</span></span>
+    </a>
+    <div class="workspace"><span class="workspace-icon">R</span><div><strong>Relay workspace</strong><small>LLM infrastructure</small></div></div>
+    <div class="side-label">CONTROL PLANE</div>
+    <nav aria-label="Gateway navigation">
+      <a class="active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+      <a href="#providers"><span class="nav-icon">⌘</span> Routing &amp; providers</a>
+      <a href="#playground"><span class="nav-icon">▷</span> Request console</a>
+      <a href="#policies"><span class="nav-icon">◫</span> Team policies</a>
+      <a href="#activity"><span class="nav-icon">≡</span> Request journal</a>
+    </nav>
+    <div class="side-label developer-label">DEVELOPER</div>
+    <nav aria-label="Developer resources">
+      <a href="/docs" target="_blank"><span class="nav-icon">{ }</span> API reference <span class="external">↗</span></a>
+      <a href="/metrics" target="_blank"><span class="nav-icon">∿</span> Metrics endpoint <span class="external">↗</span></a>
+    </nav>
+    <div class="sidebar-bottom"><div class="environment"><span class="live-dot"></span><div><strong id="modeLabel">Demo environment</strong><small id="modeSub">Local simulation</small></div></div><div class="version"><span>RELAY CONTROL</span><span>V1.0</span></div></div>
+  </aside>
+  <main id="overview">
+    <header class="topbar">
+      <div class="breadcrumb"><span class="crumb-icon">⌘</span> Control plane <span class="crumb-divider">/</span> <strong>Overview</strong></div>
+      <div class="top-actions"><span id="connection" class="connection"><span class="live-dot"></span> Connecting</span><span class="top-divider"></span><span id="lastUpdated" class="updated" aria-label="Last telemetry update">—</span><button class="icon-button" id="refresh" aria-label="Refresh telemetry" title="Refresh telemetry">↻</button></div>
+    </header>
+    <div class="container">
+      <section class="intro">
+        <div><h1>Gateway control room</h1><p>Monitor model traffic, route requests and manage provider reliability.</p></div>
+        <a class="outline-button" href="#activity"><span class="button-icon">≡</span> View request journal <span>↘</span></a>
+      </section>
+      <section class="metrics" id="metrics" aria-label="Gateway telemetry">
+        <article class="metric"><div class="metric-title">Total requests <span class="metric-symbol">↗</span></div><strong id="total">—</strong><div class="metric-foot"><span>Recorded requests</span><span class="metric-tag">ALL TIME</span></div></article>
+        <article class="metric"><div class="metric-title">Success rate <span class="metric-symbol">◎</span></div><strong id="success">—</strong><div class="metric-foot"><span id="successSub">Awaiting traffic</span></div><div class="metric-progress" aria-hidden="true"><span id="successBar"></span></div></article>
+        <article class="metric"><div class="metric-title">P95 latency <span class="metric-symbol">∿</span></div><strong id="latency">—</strong><div class="metric-foot"><span>Successful requests</span><span class="metric-tag">MS</span></div></article>
+        <article class="metric"><div class="metric-title">Estimated spend <span class="metric-symbol">$</span></div><strong id="spend">—</strong><div class="metric-foot"><span>Recorded provider usage</span><span class="metric-tag">USD</span></div></article>
+      </section>
+      <div class="operational-grid">
+        <section id="providers" class="panel topology-panel">
+          <header class="panel-header"><div class="section-title"><span class="section-icon">⌘</span><div><h2>Routing topology</h2><p>Provider priority &amp; latest execution path</p></div></div><span class="health-pill"><span class="muted-dot"></span><span id="providersCount">— healthy</span></span></header>
+          <div class="topology-area">
+            <div class="topology-label"><span>INGRESS</span><span>ADMISSION</span><span>CLICK TO PREFER</span></div>
+            <div class="topology" id="topology" aria-label="Gateway routing topology">
+              <div class="node client-node"><span class="node-icon">↗</span><div><strong>Client</strong><small>Chat request</small></div></div>
+              <div class="edge" aria-hidden="true"><span></span></div>
+              <div class="node gateway-node"><div class="gateway-icon"><i></i><i></i><i></i><i></i></div><div><strong>Relay gateway</strong><small>Auth · quota · router</small></div><span class="node-live" aria-hidden="true"></span></div>
+              <div class="branch" aria-hidden="true"><div></div><div></div><div></div></div>
+              <div id="providerList" class="provider-list"><div class="empty">Loading providers…</div></div>
+            </div>
+            <div class="topology-footer"><div class="legend state-legend"><span><i></i> Closed</span><span><i class="half-open"></i> Half-open</span><span><i class="fail"></i> Open</span></div><span class="micro">2 failures · 20s cooldown</span></div>
+          </div>
+          <div class="route-inspection">
+            <div class="trace-header"><div><span class="trace-label">LATEST EXECUTION</span><strong id="latestRequest">Awaiting request</strong></div><button type="button" class="text-button" id="latestDetails" disabled>Inspect trace ↗</button></div>
+            <div class="route-steps" id="latestTrace"><div class="trace-empty">Run a request to visualize each gateway attempt.</div></div>
+          </div>
+        </section>
+        <section id="playground" class="panel console-panel">
+          <header class="panel-header"><div class="section-title"><span class="section-icon terminal-icon">&gt;_</span><div><h2>Request console</h2><p>Test your routing policy</p></div></div><span class="mode-pill" id="playMode">SIMULATION</span></header>
+          <div class="console-body">
+            <div class="endpoint"><span>POST</span><code>/v1/chat/completions</code></div>
+            <form id="requestForm">
+              <div class="form-row" id="routingFields"><label id="teamSelectWrap">Team<select id="team"><option>engineering</option><option>research</option><option>sandbox</option></select></label><label id="teamKeyWrap" hidden>Team API key<input id="teamKey" type="password" autocomplete="off" placeholder="Enter team key"></label><label>Routing<select id="route"><option value="auto">Auto · priority order</option><option value="openai">OpenAI first</option><option value="anthropic">Anthropic first</option><option value="ollama">Ollama first</option></select></label></div>
+              <label class="prompt-label"><span>Prompt <span id="promptCount" class="micro">0 chars</span></span><textarea id="prompt" rows="3" required maxlength="12000">Explain circuit breakers in distributed systems.</textarea></label>
+              <div class="form-row scenario-row"><label>Fault scenario<select id="scenario"><option value="normal">Normal operation</option><option value="primary-down">OpenAI returns 503</option><option value="primary-timeout">OpenAI times out</option><option value="cloud-down">Cloud providers down</option><option value="all-down">All providers down</option></select></label><label>Max tokens<input id="maxTokens" type="number" min="1" max="2048" value="256" required></label></div>
+              <button class="primary" id="send" type="submit" title="Run request (Ctrl or Command + Enter from prompt)"><span>Run request</span><span class="run-shortcut">⌃ ↵</span></button>
+            </form>
+            <div id="result" class="result" aria-live="polite"><div class="result-heading"><span><span class="muted-dot"></span> Response</span><code>READY</code></div><p>Send a request to inspect its response and provider attempts.</p></div>
+          </div>
+        </section>
+      </div>
+      <div class="lower-grid">
+        <section class="panel traffic-panel" id="traffic"><header class="panel-header"><div class="section-title"><span class="section-icon">∿</span><div><h2>Request latency</h2><p>Execution duration by outcome</p></div></div><span class="subtle-pill">Last 20 requests</span></header><div class="traffic-body"><div class="chart-wrap"><canvas id="chart" aria-label="Bar chart of recent request latency" role="img"></canvas><div id="chartEmpty" class="chart-empty">Traffic will appear after your first request.</div><div id="chartTooltip" class="chart-tooltip" hidden></div></div><div class="legend chart-legend"><span><i></i> Direct</span><span><i class="fallback"></i> Fallback</span><span><i class="fail"></i> Failed / blocked</span></div></div></section>
+        <section class="panel policy-panel" id="policies"><header class="panel-header"><div class="section-title"><span class="section-icon">◫</span><div><h2>Team policies</h2><p>Daily spend &amp; token headroom</p></div></div><span class="subtle-pill">UTC</span></header><div id="teamList" class="team-list"><div class="empty">Loading policies…</div></div></section>
+      </div>
+      <section id="activity" class="panel activity"><header class="panel-header"><div class="section-title"><span class="section-icon">≡</span><div><h2>Request journal</h2><p><span id="journalCount">0</span> recent requests</p></div></div><div class="table-controls"><input id="search" aria-label="Search requests" placeholder="Search request or team…"><select id="filter" aria-label="Filter request status"><option value="all">All outcomes</option><option value="success">Successful</option><option value="failed">Failed</option><option value="blocked">Blocked</option></select></div></header><div class="table-wrap"><table><thead><tr><th>Request</th><th>Team</th><th>Provider</th><th>Outcome</th><th>Latency</th><th>Cost</th><th></th></tr></thead><tbody id="requestRows"></tbody></table></div><div id="tableEmpty" class="empty table-empty">No requests yet. Run a simulation to populate the journal.</div></section>
+      <footer><span>RelayLLM / Control plane</span><span>SQLite persistent state · Refreshes every 5s</span></footer>
+    </div>
+  </main>
+  <dialog id="dialog"><div class="dialog-header"><div><span class="trace-label">REQUEST JOURNAL</span><h2>Request details</h2></div><button class="icon-button" id="closeDialog" aria-label="Close request details">×</button></div><div id="dialogContent"></div></dialog>
+  <dialog id="authDialog"><div class="dialog-header"><h2>Administrator access</h2></div><p>Enter the configured Relay admin key to view gateway telemetry.</p><form id="adminForm"><label>Admin key<input id="adminKey" type="password" required autocomplete="off"></label><button class="primary">Connect <span>→</span></button></form></dialog>
+  <script src="/static/app.js?v=2"></script>
+</body>
+</html>
