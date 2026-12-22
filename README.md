@@ -29,7 +29,7 @@ pip install -r requirements.txt
 python -m uvicorn app:app --host 127.0.0.1 --port 8000
 ```
 
-- Dashboard: http://127.0.0.1:8000
+- Dashboard: https://vercel-relayllm.vercel.app/
 - Interactive API documentation: http://127.0.0.1:8000/docs
 - Prometheus exposition: http://127.0.0.1:8000/metrics
 
