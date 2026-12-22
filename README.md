@@ -2,6 +2,10 @@
 
 **Fault-tolerant LLM gateway with live OpenAI, Anthropic and Ollama adapters, multi-tenant budgets, token-bucket admission control and provider failover.**
 
+[Live interactive demo](https://vercel-relayllm.vercel.app/) · [API reference](https://vercel-relayllm.vercel.app/docs) · [Health](https://vercel-relayllm.vercel.app/health)
+
+The hosted demo runs the real FastAPI gateway with simulated providers, allowing visitors to exercise routing and reliability without paid API access. Local Ollama inference is separately verified.
+
 Relay is an infrastructure project for AI and backend engineering portfolios. Applications send chat requests to one API. Relay handles authentication, admission control, provider selection, failure recovery and telemetry before returning a completion.
 
 ![Relay dashboard showing a successful Anthropic fallback after an OpenAI outage](assets/dashboard.png)
